@@ -1,0 +1,7 @@
+{
+  "id": "lease-empty-path",
+  "path": "",
+  "holder": "worker-1",
+  "acquiredAtMs": 1764166000000,
+  "durationMs": 60000
+}

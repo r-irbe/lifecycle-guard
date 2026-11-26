@@ -1,0 +1,12 @@
+{
+  "seq": 1,
+  "ts": "2026-11-26T14:00:00.000Z",
+  "type": "coi-access",
+  "payload": {},
+  "prev": "GENESIS",
+  "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "coi": {
+    "dataset_id": "ds-1",
+    "role": "moderator"
+  }
+}

@@ -1,0 +1,231 @@
+{
+  "schema": "bench-report-v1",
+  "run_id": "20261126T140000Z-sair-mertens-r3",
+  "provenance": {
+    "timestamp_utc": "2026-11-26T14:00:00Z",
+    "mode": "live",
+    "git_sha": "b119ed53abcdef1234567890abcdef1234567890",
+    "git_dirty": false,
+    "adapter": "lean-timer-kernel-twinlit",
+    "toolchain": "leanprover/lean4:v4.33.1",
+    "hardware_fingerprint": "x86_64|AMD EPYC 7453|56c|numa=8|ram=968G",
+    "kernel_release": "6.8.0-45-generic"
+  },
+  "preflight": {
+    "cpu_pinned_to": [4],
+    "governor": "performance",
+    "freq_pinned_khz": [2700000, 2700000],
+    "turbo_disabled": true,
+    "thp_mode": "never",
+    "smt_sibling_busy_pct": 0.0,
+    "cpu_temp_start_c": 45.0,
+    "gpu_temp_start_c": null,
+    "perf_event_paranoid": 1,
+    "warnings": []
+  },
+  "execution_policy": {
+    "reps": 3,
+    "regime": "deterministic_pmu_r3",
+    "schedule": "interleaved-latin-rotated",
+    "paired_differential": true,
+    "aa_control_arm": "baseline_aa",
+    "cache_state": "cold",
+    "open_loop_interval_ns": null,
+    "per_slot_regression_limit_pct": 0.0
+  },
+  "arms": {
+    "baseline": {
+      "build": {
+        "source_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "binary_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "flags": "lake build"
+      },
+      "parity": { "passed": true, "oracle": "impl_correct", "alloc_bytes": 0 },
+      "slots": [
+        {
+          "slot_id": "n1024",
+          "params": { "n": 1024 },
+          "samples": {
+            "primary_metric": "instructions",
+            "higher_is_better": false,
+            "raw_values": [1510000, 1510004, 1510002],
+            "twin_values": [148912, 148910, 148915],
+            "net_values": [1361088, 1361094, 1361087]
+          },
+          "stats": {
+            "min": 1361090,
+            "median": 1361094,
+            "iqr": 3.5,
+            "trimmed_mean_20": 1361090,
+            "p50": 1361094,
+            "p99": 1361094,
+            "hdr_p99": null,
+            "min_real": 1510000,
+            "min_twin": 148910,
+            "paired_min_net": 1361087,
+            "ci95_median": null
+          },
+          "pmu": {
+            "perf_available": true,
+            "multiplexed": false,
+            "instructions_min": 1510000,
+            "cycles_min": 520100,
+            "ipc": 2.90,
+            "branch_misses_min": 12,
+            "llc_misses_min": 0,
+            "dtlb_misses_min": 0,
+            "page_faults_min": 0
+          },
+          "disturbance": {
+            "minor_faults_max": 0,
+            "major_faults_max": 0,
+            "involuntary_ctx_max": 0,
+            "migrated_any": false,
+            "vm_hwm_kb": 65536,
+            "numa_local_hit_pct": 100.0
+          }
+        }
+      ]
+    },
+    "baseline_aa": {
+      "build": {
+        "source_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "binary_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "flags": "lake build"
+      },
+      "parity": { "passed": true, "oracle": "impl_correct", "alloc_bytes": 0 },
+      "slots": [
+        {
+          "slot_id": "n1024",
+          "params": { "n": 1024 },
+          "samples": {
+            "primary_metric": "instructions",
+            "higher_is_better": false,
+            "raw_values": [1510002, 1510000, 1510001],
+            "twin_values": [148910, 148911, 148912],
+            "net_values": [1361092, 1361089, 1361089]
+          },
+          "stats": {
+            "min": 1361090,
+            "median": 1361090,
+            "iqr": 1.5,
+            "trimmed_mean_20": 1361090,
+            "p50": 1361090,
+            "p99": 1361092,
+            "hdr_p99": null,
+            "min_real": 1510000,
+            "min_twin": 148910,
+            "paired_min_net": 1361089,
+            "ci95_median": null
+          },
+          "pmu": {
+            "perf_available": true,
+            "multiplexed": false,
+            "instructions_min": 1510000,
+            "cycles_min": 520080,
+            "ipc": 2.90,
+            "branch_misses_min": 11,
+            "llc_misses_min": 0,
+            "dtlb_misses_min": 0,
+            "page_faults_min": 0
+          },
+          "disturbance": {
+            "minor_faults_max": 0,
+            "major_faults_max": 0,
+            "involuntary_ctx_max": 0,
+            "migrated_any": false,
+            "vm_hwm_kb": 65536,
+            "numa_local_hit_pct": 100.0
+          }
+        }
+      ]
+    },
+    "w33_micro_mul8": {
+      "build": {
+        "source_sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+        "binary_sha256": "4444444444444444444444444444444444444444444444444444444444444444",
+        "flags": "lake build"
+      },
+      "parity": { "passed": true, "oracle": "impl_correct", "alloc_bytes": 0 },
+      "slots": [
+        {
+          "slot_id": "n1024",
+          "params": { "n": 1024 },
+          "samples": {
+            "primary_metric": "instructions",
+            "higher_is_better": false,
+            "raw_values": [1361802, 1361805, 1361803],
+            "twin_values": [148912, 148910, 148915],
+            "net_values": [1212890, 1212895, 1212888]
+          },
+          "stats": {
+            "min": 1212892,
+            "median": 1212892,
+            "iqr": 3.5,
+            "trimmed_mean_20": 1212891,
+            "p50": 1212892,
+            "p99": 1212895,
+            "hdr_p99": null,
+            "min_real": 1361802,
+            "min_twin": 148910,
+            "paired_min_net": 1212888,
+            "ci95_median": null
+          },
+          "pmu": {
+            "perf_available": true,
+            "multiplexed": false,
+            "instructions_min": 1361802,
+            "cycles_min": 465000,
+            "ipc": 2.93,
+            "branch_misses_min": 8,
+            "llc_misses_min": 0,
+            "dtlb_misses_min": 0,
+            "page_faults_min": 0
+          },
+          "disturbance": {
+            "minor_faults_max": 0,
+            "major_faults_max": 0,
+            "involuntary_ctx_max": 0,
+            "migrated_any": false,
+            "vm_hwm_kb": 65536,
+            "numa_local_hit_pct": 100.0
+          }
+        }
+      ]
+    }
+  },
+  "comparisons_vs_baseline": {
+    "baseline_aa": {
+      "higher_is_better": false,
+      "aa_noise_floor_pct": 0.01,
+      "verdict": "PASS_AA_ANCHOR",
+      "per_slot": [
+        { "slot_id": "n1024", "aa_rel_delta_pct": 0.0, "aa_iqr_ratio_pct": 0.01, "aa_noise_floor_pct": 0.01 }
+      ]
+    },
+    "w33_micro_mul8": {
+      "higher_is_better": false,
+      "aggregate_pct_delta": -10.89,
+      "ci95_diff_pct": null,
+      "worst_slot_regression_pct": 10.89,
+      "mann_whitney_p": null,
+      "mann_whitney_method": "exempt_regime_a",
+      "cliffs_delta": 1.0,
+      "prob_superiority_a12": 1.0,
+      "exceeds_aa_floor": true,
+      "verdict": "PASS_DETERMINISTIC_DOMINANCE",
+      "per_slot": [
+        {
+          "slot_id": "n1024",
+          "pct_delta": -10.89,
+          "ci95_diff_pct": null,
+          "mann_whitney_p": null,
+          "cliffs_delta": 1.0,
+          "prob_superiority_a12": 1.0,
+          "exceeds_aa_floor": true,
+          "verdict": "PASS_DETERMINISTIC_DOMINANCE"
+        }
+      ]
+    }
+  }
+}

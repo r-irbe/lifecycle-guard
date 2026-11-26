@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "protectedBranches": ["main", "master"],
+  "branchNamePattern": "^(feat|fix|chore)/[a-z0-9-]+$",
+  "branchNameAction": "warn",
+  "rules": [
+    {
+      "id": "no-force-push",
+      "scope": "destructive-git",
+      "kind": "command",
+      "pattern": "\\bgit\\s+push\\b.*--force\\b",
+      "action": "block",
+      "reason": "Prevent history destruction on shared remotes"
+    }
+  ],
+  "protectedPaths": [
+    {
+      "id": "ci-workflows",
+      "glob": ".github/workflows/**",
+      "action": "escalate",
+      "reason": "CI changes require human approval"
+    }
+  ],
+  "secrets": {
+    "enabled": true,
+    "action": "block",
+    "minLength": 16
+  },
+  "commits": {
+    "conventional": true,
+    "maxSubject": 72,
+    "forbidNoVerify": true
+  },
+  "audit": {
+    "path": ".lifecycle-guard/audit.jsonl",
+    "chain": true,
+    "recordAllows": false
+  }
+}

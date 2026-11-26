@@ -1,0 +1,78 @@
+{
+  "schema": "bench-report-v1",
+  "run_id": "20261126T140500Z-advisory-thermal",
+  "provenance": {
+    "timestamp_utc": "2026-11-26T14:05:00Z",
+    "mode": "advisory",
+    "git_sha": "cfddac2",
+    "git_dirty": true,
+    "git_diff_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "adapter": "rust-mmap-engine-criterion",
+    "toolchain": "rustc-1.84.0",
+    "hardware_fingerprint": "x86_64|workstation",
+    "kernel_release": "6.8.0-45-generic"
+  },
+  "preflight": {
+    "cpu_pinned_to": [],
+    "governor": null,
+    "freq_pinned_khz": null,
+    "turbo_disabled": null,
+    "thp_mode": null,
+    "smt_sibling_busy_pct": null,
+    "cpu_temp_start_c": 87.0,
+    "gpu_temp_start_c": null,
+    "perf_event_paranoid": null,
+    "warnings": ["cpu_temp_start_c=87.0 exceeds 80C threshold"]
+  },
+  "execution_policy": {
+    "reps": 5,
+    "regime": "stochastic_wall_r5",
+    "schedule": "interleaved-latin-rotated",
+    "paired_differential": false,
+    "aa_control_arm": null,
+    "cache_state": "unmanaged",
+    "open_loop_interval_ns": null,
+    "per_slot_regression_limit_pct": -1.0
+  },
+  "arms": {
+    "baseline": {
+      "build": {
+        "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "binary_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "flags": "--release"
+      },
+      "parity": { "passed": true, "oracle": "exact", "alloc_bytes": null },
+      "slots": [
+        {
+          "slot_id": "scan_4096",
+          "params": { "size": 4096 },
+          "samples": {
+            "primary_metric": "latency_ns",
+            "higher_is_better": false,
+            "raw_values": [100.0, 102.0, 101.0, 103.0, 100.5],
+            "twin_values": [],
+            "net_values": [100.0, 102.0, 101.0, 103.0, 100.5]
+          },
+          "stats": {
+            "min": 100.0, "median": 101.0, "iqr": 1.5,
+            "trimmed_mean_20": 101.16, "p50": 101.0, "p99": 103.0,
+            "hdr_p99": null, "min_real": null, "min_twin": null,
+            "paired_min_net": null, "ci95_median": [100.0, 103.0]
+          },
+          "pmu": {
+            "perf_available": false, "multiplexed": false,
+            "instructions_min": null, "cycles_min": null, "ipc": null,
+            "branch_misses_min": null, "llc_misses_min": null,
+            "dtlb_misses_min": null, "page_faults_min": null
+          },
+          "disturbance": {
+            "minor_faults_max": null, "major_faults_max": null,
+            "involuntary_ctx_max": null, "migrated_any": null,
+            "vm_hwm_kb": null, "numa_local_hit_pct": null
+          }
+        }
+      ]
+    }
+  },
+  "comparisons_vs_baseline": {}
+}

@@ -1,0 +1,7 @@
+{
+  "id": "lease-bad-duration",
+  "path": "/home/radu/code/sair",
+  "holder": "worker-1",
+  "acquiredAtMs": 1764166000000,
+  "durationMs": 0
+}

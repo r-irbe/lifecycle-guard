@@ -1,0 +1,105 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/r-irbe/lifecycle-guard/schemas/workspace-lease.v1.json",
+  "title": "Workspace lease (v1)",
+  "description": "Non-breaking superset of lease.v1.json supporting multi-writer branch leases, lane contracts, path scopes, and work-class admission across lifecycle-guard, pi-fleet, pi-harness-bridge, and loomdb.",
+  "type": "object",
+  "required": [
+    "id",
+    "path",
+    "holder",
+    "acquiredAtMs",
+    "durationMs"
+  ],
+  "properties": {
+    "schema": {
+      "type": "string",
+      "enum": [
+        "workspace-lease-v1",
+        "fleet-workspace-lease/1"
+      ],
+      "description": "Optional wire-format discriminator."
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Opaque lease identifier, unique per acquisition."
+    },
+    "path": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The absolute path of the leased place, usually a working tree or worktree root."
+    },
+    "holder": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Identity holding the lease."
+    },
+    "acquiredAtMs": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Epoch milliseconds at acquisition, from the holder's clock."
+    },
+    "durationMs": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Lease lifetime in milliseconds. Expired once now - acquiredAtMs >= durationMs."
+    },
+    "expiresAtMs": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Optional precomputed expiration epoch milliseconds (semantically acquiredAtMs + durationMs)."
+    },
+    "branch": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Optional git branch associated with this lease."
+    },
+    "laneId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Optional fleet lane identifier linking to fleet-lane-contract.v1."
+    },
+    "workClass": {
+      "type": "string",
+      "enum": [
+        "lake_build",
+        "llm_worker",
+        "playground_api",
+        "generic"
+      ],
+      "description": "Optional admission work class."
+    },
+    "writablePaths": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Optional path globs or prefixes writable under this lease."
+    },
+    "readablePaths": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Optional path globs or prefixes readable under this lease."
+    },
+    "hostWeight": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Optional host capacity weight consumed by this lease."
+    },
+    "host": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Optional hostname of the lease holder."
+    },
+    "pid": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Optional OS process id of the lease holder."
+    }
+  }
+}

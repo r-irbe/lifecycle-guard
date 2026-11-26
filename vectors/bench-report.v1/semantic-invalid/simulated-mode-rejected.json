@@ -1,0 +1,67 @@
+{
+  "schema": "bench-report-v1",
+  "run_id": "bad-simulated-mode",
+  "provenance": {
+    "timestamp_utc": "2026-11-26T14:00:00Z",
+    "mode": "simulated",
+    "git_sha": "cfddac2",
+    "git_dirty": false,
+    "adapter": "x",
+    "toolchain": "y",
+    "hardware_fingerprint": "z",
+    "kernel_release": "6.8"
+  },
+  "preflight": {
+    "cpu_pinned_to": [0],
+    "governor": "performance",
+    "freq_pinned_khz": [2700000, 2700000],
+    "turbo_disabled": true,
+    "thp_mode": "never",
+    "smt_sibling_busy_pct": 0.0,
+    "cpu_temp_start_c": 45.0,
+    "gpu_temp_start_c": null,
+    "perf_event_paranoid": 1,
+    "warnings": []
+  },
+  "execution_policy": {
+    "reps": 5,
+    "regime": "stochastic_wall_r5",
+    "schedule": "interleaved",
+    "paired_differential": false,
+    "aa_control_arm": "baseline_aa",
+    "cache_state": "warm",
+    "open_loop_interval_ns": null,
+    "per_slot_regression_limit_pct": -1.0
+  },
+  "arms": {
+    "baseline": {
+      "build": { "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "binary_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "flags": "" },
+      "parity": { "passed": true, "oracle": "exact", "alloc_bytes": 0 },
+      "slots": [
+        {
+          "slot_id": "s1",
+          "params": {},
+          "samples": { "primary_metric": "ns", "higher_is_better": false, "raw_values": [1, 2, 3, 4, 5], "twin_values": [], "net_values": [1, 2, 3, 4, 5] },
+          "stats": { "min": 1, "median": 3, "iqr": 2, "trimmed_mean_20": 3, "p50": 3, "p99": 5, "hdr_p99": null, "min_real": null, "min_twin": null, "paired_min_net": null, "ci95_median": null },
+          "pmu": { "perf_available": false, "multiplexed": false, "instructions_min": null, "cycles_min": null, "ipc": null, "branch_misses_min": null, "llc_misses_min": null, "dtlb_misses_min": null, "page_faults_min": null },
+          "disturbance": { "minor_faults_max": null, "major_faults_max": null, "involuntary_ctx_max": null, "migrated_any": null, "vm_hwm_kb": null, "numa_local_hit_pct": null }
+        }
+      ]
+    },
+    "baseline_aa": {
+      "build": { "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "binary_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "flags": "" },
+      "parity": { "passed": true, "oracle": "exact", "alloc_bytes": 0 },
+      "slots": [
+        {
+          "slot_id": "s1",
+          "params": {},
+          "samples": { "primary_metric": "ns", "higher_is_better": false, "raw_values": [1, 2, 3, 4, 5], "twin_values": [], "net_values": [1, 2, 3, 4, 5] },
+          "stats": { "min": 1, "median": 3, "iqr": 2, "trimmed_mean_20": 3, "p50": 3, "p99": 5, "hdr_p99": null, "min_real": null, "min_twin": null, "paired_min_net": null, "ci95_median": null },
+          "pmu": { "perf_available": false, "multiplexed": false, "instructions_min": null, "cycles_min": null, "ipc": null, "branch_misses_min": null, "llc_misses_min": null, "dtlb_misses_min": null, "page_faults_min": null },
+          "disturbance": { "minor_faults_max": null, "major_faults_max": null, "involuntary_ctx_max": null, "migrated_any": null, "vm_hwm_kb": null, "numa_local_hit_pct": null }
+        }
+      ]
+    }
+  },
+  "comparisons_vs_baseline": {}
+}

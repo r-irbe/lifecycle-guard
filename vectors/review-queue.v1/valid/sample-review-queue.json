@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "updatedAt": "2026-11-26T14:00:00Z",
+  "findings": [
+    {
+      "id": "rq-001",
+      "source": "guard",
+      "severity": "medium",
+      "repo": "r-irbe/lifecycle-guard",
+      "pr": 12,
+      "path": "test/schemas.test.mjs",
+      "line": 10,
+      "title": "Ensure strict keyword check",
+      "body": "Fail closed when encountering an unknown Draft-07 keyword.",
+      "state": "open"
+    }
+  ]
+}

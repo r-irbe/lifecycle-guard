@@ -1,0 +1,11 @@
+{
+  "token_id": "cap-traversal-newline",
+  "location": "loomdb://local",
+  "caveats": [
+    {
+      "type": "path_prefix",
+      "value": "foo/..\n"
+    }
+  ],
+  "signature": "4444444444444444444444444444444444444444444444444444444444444444"
+}

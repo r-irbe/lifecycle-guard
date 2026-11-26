@@ -1,0 +1,133 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/r-irbe/lifecycle-guard/schemas/macaroon-capability.v1.json",
+  "title": "Macaroon capability token (v1)",
+  "description": "HMAC-SHA256 chained capability token shared by @loomdb/contracts, pi-fleet, pi-review-kit, and oh-my-agents. Note: pi-fleet and pi-review-kit currently reject 'ops' caveats; producers targeting those consumers must use 'op' or 'allow' (JSON-encoded string).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "token_id",
+    "location",
+    "caveats",
+    "signature"
+  ],
+  "properties": {
+    "schema": {
+      "type": "string",
+      "const": "macaroon-capability-v1"
+    },
+    "token_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Unique capability identifier."
+    },
+    "location": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Minting authority URI or location."
+    },
+    "caveats": {
+      "type": "array",
+      "maxItems": 16,
+      "items": {
+        "$ref": "#/definitions/caveat"
+      },
+      "description": "Ordered attenuation caveats (MAX_CAVEAT_DEPTH = 16)."
+    },
+    "signature": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{64}$",
+      "not": { "type": "string", "pattern": "[\\r\\n]" },
+      "description": "64-hex HMAC-SHA256 chained signature over token_id:location and each type=value caveat."
+    }
+  },
+  "definitions": {
+    "caveat": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "value"],
+          "properties": {
+            "type": { "type": "string", "const": "task_id" },
+            "value": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "value"],
+          "properties": {
+            "type": { "type": "string", "const": "op" },
+            "value": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "value"],
+          "properties": {
+            "type": { "type": "string", "const": "ops" },
+            "value": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Comma-separated operations or JSON array string for deterministic HMAC signing. Note: pi-fleet and pi-review-kit do not yet support 'ops'."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "value"],
+          "properties": {
+            "type": { "type": "string", "const": "path_prefix" },
+            "value": {
+              "type": "string",
+              "minLength": 1,
+              "not": {
+                "pattern": "(^|[\\\\/])\\.\\.([\\\\/]|$)|[\\x00-\\x1f\\x7f]"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "value"],
+          "properties": {
+            "type": { "type": "string", "const": "expires_at" },
+            "value": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "value"],
+          "properties": {
+            "type": { "type": "string", "const": "max_bytes" },
+            "value": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "value"],
+          "properties": {
+            "type": { "type": "string", "const": "allow" },
+            "value": {
+              "type": "string",
+              "minLength": 2,
+              "description": "JSON-encoded string of [{op, path_prefix}] scopes."
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema": "bench-report-v0",
+  "run_id": "bad-schema",
+  "provenance": {
+    "timestamp_utc": "2026-11-26T14:00:00Z",
+    "mode": "live",
+    "git_sha": "cfddac2",
+    "git_dirty": false,
+    "adapter": "x",
+    "toolchain": "y",
+    "hardware_fingerprint": "z",
+    "kernel_release": "6.8"
+  },
+  "preflight": { "warnings": [] },
+  "execution_policy": {
+    "reps": 5,
+    "regime": "stochastic_wall_r5",
+    "schedule": "interleaved",
+    "paired_differential": false,
+    "aa_control_arm": "baseline_aa",
+    "cache_state": "warm",
+    "open_loop_interval_ns": null,
+    "per_slot_regression_limit_pct": -1.0
+  },
+  "arms": {},
+  "comparisons_vs_baseline": {}
+}

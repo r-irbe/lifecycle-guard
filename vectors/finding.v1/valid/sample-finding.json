@@ -1,0 +1,12 @@
+{
+  "finding_id": "find-001",
+  "judge_id": "judge-command-safety-v1",
+  "category": "command-safety",
+  "category_version": 1,
+  "severity": 3,
+  "confidence": 0.95,
+  "evidence_refs": [
+    ".lifecycle-guard/audit.jsonl#L1"
+  ],
+  "created_at": "2026-11-26T14:00:00Z"
+}

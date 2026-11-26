@@ -1,0 +1,142 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/r-irbe/lifecycle-guard/schemas/audit-event.v1.json",
+  "title": "Audit chain event (v1)",
+  "description": "Hash-chained audit log record supporting both sequenced loomdb JSONL ledger events (file_ledger.cjs) and flat lifecycle-guard / pi-harness-bridge guard audit entries.",
+  "oneOf": [
+    { "$ref": "#/definitions/ledgerAuditEvent" },
+    { "$ref": "#/definitions/guardAuditEntry" }
+  ],
+  "definitions": {
+    "coiContext": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "dataset_id": { "type": "string", "minLength": 1 },
+        "coi_classes": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "topic": { "type": "string", "minLength": 1 },
+        "role": {
+          "type": "string",
+          "enum": ["proposer", "opposer", "judge"]
+        },
+        "revoked": { "type": "boolean" }
+      }
+    },
+    "ledgerAuditEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["seq", "ts", "type", "payload", "prev", "hash"],
+      "properties": {
+        "schema": {
+          "type": "string",
+          "const": "audit-event-v1"
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "1-based sequence number in file_ledger.cjs."
+        },
+        "ts": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "payload": {
+          "type": "object"
+        },
+        "prev": {
+          "type": "string",
+          "pattern": "^(GENESIS|[0-9a-f]{64})$",
+          "not": { "type": "string", "pattern": "[\\r\\n]" }
+        },
+        "hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "not": { "type": "string", "pattern": "[\\r\\n]" }
+        },
+        "op_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "session_id": {
+          "type": ["string", "null"]
+        },
+        "actor": {
+          "type": "string",
+          "minLength": 1
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 1
+        },
+        "subject_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "not": { "type": "string", "pattern": "[\\r\\n]" }
+        },
+        "verdict": {
+          "type": "string",
+          "enum": ["allow", "warn", "escalate", "block"]
+        },
+        "coi": {
+          "$ref": "#/definitions/coiContext"
+        }
+      }
+    },
+    "guardAuditEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ts", "kind", "decision", "ruleIds", "summary", "prev", "hash"],
+      "properties": {
+        "schema": {
+          "type": "string",
+          "const": "audit-event-v1"
+        },
+        "ts": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "decision": {
+          "type": "string",
+          "enum": ["allow", "warn", "escalate", "block"]
+        },
+        "ruleIds": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "summary": {
+          "type": "string"
+        },
+        "context": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        },
+        "policy": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{64}$",
+          "not": { "type": "string", "pattern": "[\\r\\n]" }
+        },
+        "prev": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{64}$",
+          "not": { "type": "string", "pattern": "[\\r\\n]" }
+        },
+        "hash": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{64}$",
+          "not": { "type": "string", "pattern": "[\\r\\n]" }
+        }
+      }
+    }
+  }
+}

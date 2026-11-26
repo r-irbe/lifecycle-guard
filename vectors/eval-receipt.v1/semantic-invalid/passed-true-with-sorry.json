@@ -1,0 +1,25 @@
+{
+  "schema": "eval-receipt-v1",
+  "receipt_id": "eval-semantic-sorry-passed",
+  "kind": "kernel-eval",
+  "status": "accepted",
+  "passed": true,
+  "created_at": "2026-11-26T14:15:00Z",
+  "provenance": {
+    "git_sha": "abc1234",
+    "git_dirty": false,
+    "toolchain": "lean-4.33.1"
+  },
+  "artifacts": [
+    {
+      "path": "Submission.lean",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  ],
+  "axioms": {
+    "allowed": ["propext", "Classical.choice", "Quot.sound"],
+    "observed": ["propext", "sorryAx"],
+    "disallowed_count": 1,
+    "sorry_count": 1
+  }
+}

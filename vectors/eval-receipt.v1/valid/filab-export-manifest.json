@@ -1,0 +1,33 @@
+{
+  "schema": "eval-receipt-v1",
+  "receipt_id": "export-filab-t13-001",
+  "kind": "export-manifest",
+  "status": "verified",
+  "passed": true,
+  "created_at": "2026-11-26T14:15:00Z",
+  "provenance": {
+    "git_sha": "abc1234def5678901234567890abcdef12345678",
+    "git_dirty": false,
+    "toolchain": "export-clean.yml / python-3.14.7",
+    "source_repo": "r-irbe/filab-doc-experiment",
+    "env_fingerprint_sha256": "5555555555555555555555555555555555555555555555555555555555555555"
+  },
+  "artifacts": [
+    {
+      "path": "exports/clean/modules/python/ledger_check.py",
+      "sha256": "6666666666666666666666666666666666666666666666666666666666666666",
+      "role": "export",
+      "bytes": 12480
+    },
+    {
+      "path": "exports/clean/manifest.json",
+      "sha256": "7777777777777777777777777777777777777777777777777777777777777777",
+      "role": "manifest",
+      "bytes": 2048
+    }
+  ],
+  "subject": {
+    "manifest_sha256": "7777777777777777777777777777777777777777777777777777777777777777",
+    "provenance_sha256": "8888888888888888888888888888888888888888888888888888888888888888"
+  }
+}

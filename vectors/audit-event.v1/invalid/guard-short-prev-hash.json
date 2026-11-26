@@ -1,0 +1,9 @@
+{
+  "ts": "2026-11-26T14:00:00.000Z",
+  "kind": "command",
+  "decision": "block",
+  "ruleIds": ["no-force-push"],
+  "summary": "Short prev hash",
+  "prev": "0000",
+  "hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+}

@@ -1,0 +1,11 @@
+{
+  "token_id": "cap-allow-traversal-newline",
+  "location": "reviewkit://fleet/criteria",
+  "caveats": [
+    {
+      "type": "allow",
+      "value": "[{\"op\":\"read\",\"path_prefix\":\"foo/..\\n\"}]"
+    }
+  ],
+  "signature": "7777777777777777777777777777777777777777777777777777777777777777"
+}

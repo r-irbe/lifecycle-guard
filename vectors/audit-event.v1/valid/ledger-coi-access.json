@@ -1,0 +1,27 @@
+{
+  "schema": "audit-event-v1",
+  "seq": 2,
+  "ts": "2026-11-26T14:05:00.000Z",
+  "type": "coi-access",
+  "payload": {
+    "kind": "coi-check",
+    "verdict": "allow",
+    "matched": [],
+    "actor": "judge-a",
+    "dataset_id": "ds-1",
+    "at": "2026-11-26T14:05:00.000Z"
+  },
+  "prev": "bb02676e1c041d7896fcd3e492e213b4b028db25ec774593b1173b40967e4b13",
+  "hash": "30f2763ebfae2ad9e5f2b01dc50ec5a6c6ebd3d72e951b8611fb34fcec7992fd",
+  "op_id": "op-123",
+  "session_id": "sess-001",
+  "actor": "judge-a",
+  "verdict": "allow",
+  "coi": {
+    "dataset_id": "ds-1",
+    "coi_classes": ["family-anthropic"],
+    "topic": "t1",
+    "role": "judge",
+    "revoked": false
+  }
+}

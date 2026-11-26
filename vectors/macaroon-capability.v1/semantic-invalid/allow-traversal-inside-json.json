@@ -1,0 +1,11 @@
+{
+  "token_id": "cap-allow-traversal",
+  "location": "reviewkit://fleet/criteria",
+  "caveats": [
+    {
+      "type": "allow",
+      "value": "[{\"op\":\"read\",\"path_prefix\":\"/srv/work/../etc\"}]"
+    }
+  ],
+  "signature": "7777777777777777777777777777777777777777777777777777777777777777"
+}

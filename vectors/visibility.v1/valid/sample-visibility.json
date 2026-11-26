@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "default": "AMBER",
+  "rules": [
+    {
+      "glob": "schemas/**",
+      "label": "CLEAR",
+      "note": "Public shared schema contracts"
+    },
+    {
+      "glob": ".env*",
+      "label": "RED",
+      "note": "Credentials never leave host"
+    }
+  ]
+}

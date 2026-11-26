@@ -1,0 +1,14 @@
+{
+  "ts": "2026-11-26T14:00:00.000Z",
+  "kind": "command",
+  "decision": "block",
+  "ruleIds": ["no-force-push"],
+  "summary": "Blocked destructive force-push to protected branch",
+  "context": {
+    "branch": "main",
+    "tool": "bash"
+  },
+  "policy": "72993b6cb83904d39a8c73bd0651aa6251288ede5dbc2c7bcbdc54cc5bbf5d77",
+  "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+  "hash": "d76a4b0506e06371e9191306080bd5cadb99f85b40a8d0b7524424eba65959b7"
+}

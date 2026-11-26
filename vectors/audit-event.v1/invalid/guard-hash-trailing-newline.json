@@ -1,0 +1,9 @@
+{
+  "ts": "2026-11-26T14:00:00.000Z",
+  "kind": "command",
+  "decision": "block",
+  "ruleIds": ["no-force-push"],
+  "summary": "Hash with trailing newline",
+  "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+  "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n"
+}

@@ -73,7 +73,7 @@ Place your repository policy at `.lifecycle-guard/policy.json` (which merges cle
 | [**Setup Guide (`docs/SETUP.md`)**](docs/SETUP.md) & [**Safety Rules (`docs/SAFETY.md`)**](docs/SAFETY.md) | How to configure `.lifecycle-guard/policy.json`, verdict tables, Git hooks, and the SHA-256 audit chain. |
 | [**Unicode & Injection Defense (`docs/UNICODE-AND-INJECTION.md`)**](docs/UNICODE-AND-INJECTION.md) | Three-tier Unicode policy (`ascii`, `typographic-free`, `unrestricted`) and zero-width/bidi injection blockers. |
 | [**Session Resume (`docs/SESSION-RESUME.md`)**](docs/SESSION-RESUME.md) & [**Review Queue (`docs/REVIEWERS.md`)**](docs/REVIEWERS.md) | SQLite/protobuf session recovery and routing review findings safely. |
-| [**Architecture (`docs/ARCHITECTURE.md`)**](docs/ARCHITECTURE.md) & [**JSON Schemas (`schemas/`)**](schemas/) | Module map, SDLC gates (`docs/PROCESSES.md`, `docs/SDLC.md`), and vendor-neutral JSON schemas. |
+| [**Architecture (`docs/ARCHITECTURE.md`)**](docs/ARCHITECTURE.md) & [**JSON Schemas (`schemas/`)**](schemas/) | Module map, SDLC gates (`docs/PROCESSES.md`, `docs/SDLC.md`), Draft-07 cross-repo contracts (`workspace-lease.v1`, `macaroon-capability.v1`, `audit-event.v1`, `bench-report.v1`, `eval-receipt.v1`), and polyglot golden vectors ([`vectors/`](vectors/)). |
 
 ## License
 

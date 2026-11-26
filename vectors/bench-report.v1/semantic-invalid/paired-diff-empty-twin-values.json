@@ -1,0 +1,67 @@
+{
+  "schema": "bench-report-v1",
+  "run_id": "semantic-bad-paired-empty-twin",
+  "provenance": {
+    "timestamp_utc": "2026-11-26T14:00:00Z",
+    "mode": "live",
+    "git_sha": "cfddac2",
+    "git_dirty": false,
+    "adapter": "lean-timer-kernel-twinlit",
+    "toolchain": "leanprover/lean4:v4.33.1",
+    "hardware_fingerprint": "x86_64|workstation",
+    "kernel_release": "6.8.0-45-generic"
+  },
+  "preflight": {
+    "cpu_pinned_to": [0],
+    "governor": "performance",
+    "freq_pinned_khz": [2700000, 2700000],
+    "turbo_disabled": true,
+    "thp_mode": "never",
+    "smt_sibling_busy_pct": 0.0,
+    "cpu_temp_start_c": 45.0,
+    "gpu_temp_start_c": null,
+    "perf_event_paranoid": 1,
+    "warnings": []
+  },
+  "execution_policy": {
+    "reps": 3,
+    "regime": "deterministic_pmu_r3",
+    "schedule": "interleaved",
+    "paired_differential": true,
+    "aa_control_arm": "baseline_aa",
+    "cache_state": "cold",
+    "open_loop_interval_ns": null,
+    "per_slot_regression_limit_pct": 0.0
+  },
+  "arms": {
+    "baseline": {
+      "build": { "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "binary_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "flags": "" },
+      "parity": { "passed": true, "oracle": "impl_correct", "alloc_bytes": 0 },
+      "slots": [
+        {
+          "slot_id": "n1024",
+          "params": {},
+          "samples": { "primary_metric": "instructions", "higher_is_better": false, "raw_values": [100, 101, 102], "twin_values": [], "net_values": [100, 101, 102] },
+          "stats": { "min": 100, "median": 101, "iqr": 1, "trimmed_mean_20": 101, "p50": 101, "p99": 102, "hdr_p99": null, "min_real": null, "min_twin": null, "paired_min_net": null, "ci95_median": null },
+          "pmu": { "perf_available": true, "multiplexed": false, "instructions_min": 100, "cycles_min": 50, "ipc": 2.0, "branch_misses_min": 0, "llc_misses_min": 0, "dtlb_misses_min": 0, "page_faults_min": 0 },
+          "disturbance": { "minor_faults_max": 0, "major_faults_max": 0, "involuntary_ctx_max": 0, "migrated_any": false, "vm_hwm_kb": 1024, "numa_local_hit_pct": 100.0 }
+        }
+      ]
+    },
+    "baseline_aa": {
+      "build": { "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "binary_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "flags": "" },
+      "parity": { "passed": true, "oracle": "impl_correct", "alloc_bytes": 0 },
+      "slots": [
+        {
+          "slot_id": "n1024",
+          "params": {},
+          "samples": { "primary_metric": "instructions", "higher_is_better": false, "raw_values": [100, 101, 102], "twin_values": [], "net_values": [100, 101, 102] },
+          "stats": { "min": 100, "median": 101, "iqr": 1, "trimmed_mean_20": 101, "p50": 101, "p99": 102, "hdr_p99": null, "min_real": null, "min_twin": null, "paired_min_net": null, "ci95_median": null },
+          "pmu": { "perf_available": true, "multiplexed": false, "instructions_min": 100, "cycles_min": 50, "ipc": 2.0, "branch_misses_min": 0, "llc_misses_min": 0, "dtlb_misses_min": 0, "page_faults_min": 0 },
+          "disturbance": { "minor_faults_max": 0, "major_faults_max": 0, "involuntary_ctx_max": 0, "migrated_any": false, "vm_hwm_kb": 1024, "numa_local_hit_pct": 100.0 }
+        }
+      ]
+    }
+  },
+  "comparisons_vs_baseline": {}
+}

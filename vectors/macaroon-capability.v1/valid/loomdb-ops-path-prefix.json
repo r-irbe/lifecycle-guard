@@ -1,0 +1,28 @@
+{
+  "schema": "macaroon-capability-v1",
+  "token_id": "cap-loomdb-lane-a-001",
+  "location": "loomdb://local",
+  "caveats": [
+    {
+      "type": "task_id",
+      "value": "lane-a"
+    },
+    {
+      "type": "ops",
+      "value": "read,write"
+    },
+    {
+      "type": "path_prefix",
+      "value": "/srv/workspace/lane-a"
+    },
+    {
+      "type": "expires_at",
+      "value": 1764200000
+    },
+    {
+      "type": "max_bytes",
+      "value": 65536
+    }
+  ],
+  "signature": "1111111111111111111111111111111111111111111111111111111111111111"
+}

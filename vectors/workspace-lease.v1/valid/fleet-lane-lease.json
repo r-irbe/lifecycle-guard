@@ -1,0 +1,24 @@
+{
+  "schema": "workspace-lease-v1",
+  "id": "lease-m5-1a-002",
+  "path": "/home/radu/code/worktrees/lifecycle-guard-contracts",
+  "holder": "m5_1a_worker_1",
+  "acquiredAtMs": 1764166000000,
+  "durationMs": 3600000,
+  "expiresAtMs": 1764169600000,
+  "branch": "feat/contracts-v1",
+  "laneId": "m5_1a",
+  "workClass": "lake_build",
+  "writablePaths": [
+    "schemas/**",
+    "vectors/**",
+    "test/**"
+  ],
+  "readablePaths": [
+    "package.json",
+    "USER_GUIDE.md"
+  ],
+  "hostWeight": 2,
+  "host": "workstation-01",
+  "pid": 42100
+}

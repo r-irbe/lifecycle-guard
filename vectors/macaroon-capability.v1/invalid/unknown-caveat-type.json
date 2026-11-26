@@ -1,0 +1,11 @@
+{
+  "token_id": "cap-unknown-caveat",
+  "location": "loomdb://local",
+  "caveats": [
+    {
+      "type": "admin",
+      "value": "true"
+    }
+  ],
+  "signature": "5555555555555555555555555555555555555555555555555555555555555555"
+}

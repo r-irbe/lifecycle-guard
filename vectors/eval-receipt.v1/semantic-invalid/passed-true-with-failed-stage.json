@@ -1,0 +1,26 @@
+{
+  "schema": "eval-receipt-v1",
+  "receipt_id": "eval-semantic-passed-true-failed-stage",
+  "kind": "kernel-eval",
+  "status": "passed",
+  "passed": true,
+  "created_at": "2026-11-26T14:15:00Z",
+  "provenance": {
+    "git_sha": "abc1234",
+    "git_dirty": false,
+    "toolchain": "leanprover/lean4:v4.33.1"
+  },
+  "artifacts": [
+    {
+      "path": "kernel/mertens/Submission.lean",
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  ],
+  "stages": {
+    "comparator": {
+      "passed": false,
+      "exit": 1,
+      "seconds": 0.5
+    }
+  }
+}

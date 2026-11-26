@@ -1,0 +1,9 @@
+{
+  "ts": "2026-11-26T14:00:00.000Z",
+  "kind": "command",
+  "decision": "deny",
+  "ruleIds": ["no-force-push"],
+  "summary": "Invalid decision enum",
+  "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+  "hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+}

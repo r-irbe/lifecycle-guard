@@ -1,0 +1,33 @@
+{
+  "sessionId": "sess-resume-001",
+  "workspace": "/home/radu/code/lifecycle-guard",
+  "generatedAt": "2026-11-26T14:00:00Z",
+  "stepCount": 12,
+  "scanned": {
+    "from": 1,
+    "to": 12,
+    "decoded": 12,
+    "byKind": { "tool_call": 8, "user_message": 4 },
+    "stepTypes": { "read": 5, "write": 3 }
+  },
+  "window": {
+    "firstTs": "2026-11-26T13:50:00Z",
+    "lastTs": "2026-11-26T14:00:00Z"
+  },
+  "lastUserRequest": {
+    "idx": 11,
+    "ts": "2026-11-26T13:59:00Z",
+    "text": "Run npm test",
+    "bytes": 12
+  },
+  "recentTools": [
+    {
+      "idx": 12,
+      "kind": "tool_call",
+      "toolName": "bash",
+      "summary": "npm test",
+      "errors": []
+    }
+  ],
+  "gaps": []
+}

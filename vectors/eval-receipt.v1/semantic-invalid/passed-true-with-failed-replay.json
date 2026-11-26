@@ -1,0 +1,31 @@
+{
+  "schema": "eval-receipt-v1",
+  "receipt_id": "eval-semantic-passed-true-failed-replay",
+  "kind": "kernel-eval",
+  "status": "passed",
+  "passed": true,
+  "created_at": "2026-11-26T14:15:00Z",
+  "provenance": {
+    "git_sha": "abc1234",
+    "git_dirty": false,
+    "toolchain": "leanprover/lean4:v4.33.1"
+  },
+  "artifacts": [
+    {
+      "path": "kernel/mertens/Submission.lean",
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  ],
+  "replay_report": {
+    "passed": false,
+    "metric": "instructions",
+    "cases": [
+      {
+        "case_id": "mertens-1024",
+        "passed": false,
+        "instructions": 1212892,
+        "wall_ns": 251400
+      }
+    ]
+  }
+}

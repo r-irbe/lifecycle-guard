@@ -1,0 +1,23 @@
+{
+  "token_id": "cap-vector-fixture-criteria",
+  "location": "reviewkit://fleet/criteria",
+  "caveats": [
+    {
+      "type": "task_id",
+      "value": "criteria"
+    },
+    {
+      "type": "allow",
+      "value": "[{\"op\":\"read\",\"path_prefix\":\"/srv/review/out/vector-fixture/evidence\"},{\"op\":\"write\",\"path_prefix\":\"/srv/review/out/vector-fixture/findings/review_question.md\"}]"
+    },
+    {
+      "type": "expires_at",
+      "value": 1700003600
+    },
+    {
+      "type": "max_bytes",
+      "value": 4096
+    }
+  ],
+  "signature": "af38c2590bf332116323655a37d9fbff3f7a44a19a86273a5ae5c8efbbccfaf3"
+}

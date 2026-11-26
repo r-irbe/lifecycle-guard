@@ -1,0 +1,11 @@
+{
+  "token_id": "cap-sig-trailing-newline",
+  "location": "loomdb://local",
+  "caveats": [
+    {
+      "type": "op",
+      "value": "read"
+    }
+  ],
+  "signature": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n"
+}

@@ -1,0 +1,20 @@
+{
+  "schema": "audit-event-v1",
+  "seq": 1,
+  "ts": "2026-11-26T14:00:00.000Z",
+  "type": "guard-decision",
+  "payload": {
+    "kind": "command",
+    "verdict": "block",
+    "matched": ["no-force-push"],
+    "classes": ["destructive-git"],
+    "starterClasses": [],
+    "subjectSha256": "d20c97f7d0825f2f93cb4052cd7e62799a2f731d5cecc35b5e6e21910362d940",
+    "engine": "lifecycle-guard-v1",
+    "at": "2026-11-26T14:00:00.000Z"
+  },
+  "prev": "GENESIS",
+  "hash": "bb02676e1c041d7896fcd3e492e213b4b028db25ec774593b1173b40967e4b13",
+  "subject_sha256": "d20c97f7d0825f2f93cb4052cd7e62799a2f731d5cecc35b5e6e21910362d940",
+  "verdict": "block"
+}

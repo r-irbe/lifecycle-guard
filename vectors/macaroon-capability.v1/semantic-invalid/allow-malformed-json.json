@@ -1,0 +1,11 @@
+{
+  "token_id": "cap-malformed-allow",
+  "location": "reviewkit://fleet/criteria",
+  "caveats": [
+    {
+      "type": "allow",
+      "value": "not-valid-json"
+    }
+  ],
+  "signature": "6666666666666666666666666666666666666666666666666666666666666666"
+}

@@ -1,0 +1,24 @@
+{
+  "token_id": "cap-too-many-caveats",
+  "location": "loomdb://local",
+  "caveats": [
+    { "type": "op", "value": "read" },
+    { "type": "op", "value": "read" },
+    { "type": "op", "value": "read" },
+    { "type": "op", "value": "read" },
+    { "type": "op", "value": "read" },
+    { "type": "op", "value": "read" },
+    { "type": "op", "value": "read" },
+    { "type": "op", "value": "read" },
+    { "type": "op", "value": "read" },
+    { "type": "op", "value": "read" },
+    { "type": "op", "value": "read" },
+    { "type": "op", "value": "read" },
+    { "type": "op", "value": "read" },
+    { "type": "op", "value": "read" },
+    { "type": "op", "value": "read" },
+    { "type": "op", "value": "read" },
+    { "type": "op", "value": "read" }
+  ],
+  "signature": "2222222222222222222222222222222222222222222222222222222222222222"
+}

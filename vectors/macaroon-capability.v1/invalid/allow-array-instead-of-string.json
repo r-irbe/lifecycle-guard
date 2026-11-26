@@ -1,0 +1,13 @@
+{
+  "token_id": "cap-allow-array",
+  "location": "reviewkit://fleet/criteria",
+  "caveats": [
+    {
+      "type": "allow",
+      "value": [
+        { "op": "read", "path_prefix": "/srv/review/out" }
+      ]
+    }
+  ],
+  "signature": "3333333333333333333333333333333333333333333333333333333333333333"
+}

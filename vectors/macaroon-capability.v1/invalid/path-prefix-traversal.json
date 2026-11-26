@@ -1,0 +1,11 @@
+{
+  "token_id": "cap-traversal",
+  "location": "loomdb://local",
+  "caveats": [
+    {
+      "type": "path_prefix",
+      "value": "/srv/work/../etc"
+    }
+  ],
+  "signature": "4444444444444444444444444444444444444444444444444444444444444444"
+}
