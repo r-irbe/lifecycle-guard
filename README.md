@@ -66,6 +66,26 @@ Place your repository policy at `.lifecycle-guard/policy.json` (which merges cle
 
 ---
 
+## Sparse submodules for private consumers
+
+On enrolled private branches, use Git with partial-clone and cone-mode support,
+a POSIX shell, and Python 3. After a fresh consumer checkout, run:
+
+```sh
+scripts/init-sparse-submodules.sh
+scripts/sparse-submodule.sh check
+```
+
+Use `scripts/sparse-submodule.sh audit` for per-module diagnostics. Edit
+dependencies in their canonical owner repositories and land changes on the
+owner's `main`. Then run `scripts/sparse-submodule.sh bump <name> <sha>` in the
+consumer and review the staged manifest and gitlink.
+
+Exclude private `r-irbe/*` submodules and bootstrap material from upstream-bound
+PR branches, including when the branch is hosted on a private fork. See the
+[sparse submodule lifecycle](docs/SPARSE-SUBMODULE-LIFECYCLE.md) for enrollment,
+manifest format and the CI gate.
+
 ## Documentation Map
 
 | Guide | What You Will Find Inside |
