@@ -480,6 +480,10 @@ function validateSemantic(schemaName, doc, { requireLive = true } = {}) {
     const baselineMux = armMuxSlots.get("baseline") ?? new Set();
     const baselineParityFailed = armParityFailed.get("baseline") === true;
     for (const [cmpName, cmp] of Object.entries(doc.comparisons_vs_baseline)) {
+      const expectsAa = cmpName === policy.aa_control_arm;
+      if (Object.hasOwn(cmp, "aa_noise_floor_pct") !== expectsAa) {
+        errors.push(`comparison '${cmpName}' must be ${expectsAa ? "A/A" : "a variant"} for aa_control_arm '${policy.aa_control_arm}'`);
+      }
       if (!hasArm(cmpName)) {
         errors.push(`comparison '${cmpName}' not present in arms`);
       } else if (baselineSlots.size > 0 && !setsEqual(armSlotIds.get(cmpName), baselineSlots)) {
@@ -722,6 +726,35 @@ describe("Draft-07 JSON Schemas & Golden Vectors", () => {
       .update(JSON.stringify(gBody))
       .digest("hex");
     assert.equal(computedGuardHash, gHash);
+  });
+
+  it("binds the bench-report A/A contrast to the configured control arm", () => {
+    const schema = loadJson(path.join(schemasDir, "bench-report.v1.json"));
+    const report = loadJson(
+      path.join(vectorsDir, "bench-report.v1", "valid", "benchlab-named-aa-control.json")
+    );
+    const contrast = report.comparisons_vs_baseline;
+    assert.deepEqual(validateSchema(schema, report), []);
+    assert.deepEqual(validateSemantic("bench-report.v1", report), []);
+
+    for (const [arm, wrongType] of [
+      ["variant_1", contrast.control_replay],
+      ["control_replay", contrast.variant_1],
+    ]) {
+      const wrongRole = structuredClone(report);
+      wrongRole.comparisons_vs_baseline[arm] = wrongType;
+      assert.deepEqual(validateSchema(schema, wrongRole), []);
+      assert.ok(validateSemantic("bench-report.v1", wrongRole).some(
+        (error) => error.includes(arm) && error.includes("aa_control_arm")
+      ));
+    }
+
+    const incompleteVariant = structuredClone(report);
+    delete incompleteVariant.comparisons_vs_baseline.variant_1.ci95_diff_pct;
+    assert.notDeepEqual(validateSchema(schema, incompleteVariant), []);
+    const mixedControl = structuredClone(report);
+    mixedControl.comparisons_vs_baseline.control_replay.ci95_diff_pct = [0, 0];
+    assert.notDeepEqual(validateSchema(schema, mixedControl), []);
   });
 
   it("enforces bench-report.v1 semantic guards for requireLive, regime reps, sample math, slot parity, CI order, PMU, and parity", () => {

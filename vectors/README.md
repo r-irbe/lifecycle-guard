@@ -8,6 +8,12 @@ This directory holds cross-language golden test vectors for every canonical JSON
 - `vectors/<schema>/invalid/*.json`: Documents that MUST fail Draft-07 JSON Schema validation directly.
 - `vectors/<schema>/semantic-invalid/*.json`: Documents that are structurally valid JSON Schema instances, but violate cross-field semantic invariants (tested explicitly by semantic validators in both `test/schemas.test.mjs` and `test/test_schemas.py`).
 
+For `bench-report.v1`, run both checks. Draft-07 validates the separate A/A and
+variant shapes. Semantic validation binds the A/A shape to the key named by
+`execution_policy.aa_control_arm` and requires the variant shape for other
+contrasts. `benchlab-named-aa-control.json` comes from the bench-lab runner with
+its synthetic test adapter and a non-default control name.
+
 ## Locked Cross-Repo Decisions
 
 1. **Dialect & Canonical `$id`**: All schemas use JSON Schema Draft-07 (`http://json-schema.org/draft-07/schema#`), `"definitions"` (zero `$defs`), and `"$id": "https://github.com/r-irbe/lifecycle-guard/schemas/<name>.v1.json"`.

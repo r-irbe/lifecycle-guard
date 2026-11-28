@@ -266,6 +266,12 @@ def validate_semantic(schema_name: str, doc: dict, *, require_live: bool = True)
         baseline_mux = arm_mux_slots.get("baseline", set())
         baseline_parity_failed = arm_parity_failed.get("baseline", False)
         for cmp_name, cmp in doc["comparisons_vs_baseline"].items():
+            expects_aa = cmp_name == aa_arm
+            if ("aa_noise_floor_pct" in cmp) != expects_aa:
+                role = "A/A" if expects_aa else "a variant"
+                errors.append(
+                    f"comparison '{cmp_name}' must be {role} for aa_control_arm '{aa_arm}'"
+                )
             if cmp_name not in doc["arms"]:
                 errors.append(f"comparison '{cmp_name}' not present in arms")
             elif baseline_slots and arm_slot_ids[cmp_name] != baseline_slots:
@@ -399,6 +405,32 @@ def test_schema_vectors(schema_path: Path):
             assert schema_errors == [], f"{sf} expected to pass schema validation: {schema_errors}"
             sem_errors = validate_semantic(schema_name, doc)
             assert len(sem_errors) > 0, f"{sf} unexpectedly passed semantic validation"
+
+
+def test_bench_report_binds_aa_contrast_to_configured_control_arm():
+    schema = load_json(SCHEMAS_DIR / "bench-report.v1.json")
+    validator = EcmaDraft7Validator(schema, format_checker=FORMAT_CHECKER)
+    report = load_json(VECTORS_DIR / "bench-report.v1" / "valid" / "benchlab-named-aa-control.json")
+    contrasts = report["comparisons_vs_baseline"]
+    validator.validate(report)
+    assert validate_semantic("bench-report.v1", report) == []
+
+    for arm, wrong_type in (
+        ("variant_1", contrasts["control_replay"]),
+        ("control_replay", contrasts["variant_1"]),
+    ):
+        wrong_role = copy.deepcopy(report)
+        wrong_role["comparisons_vs_baseline"][arm] = wrong_type
+        validator.validate(wrong_role)
+        errors = validate_semantic("bench-report.v1", wrong_role)
+        assert any(arm in error and "aa_control_arm" in error for error in errors)
+
+    incomplete_variant = copy.deepcopy(report)
+    del incomplete_variant["comparisons_vs_baseline"]["variant_1"]["ci95_diff_pct"]
+    assert not validator.is_valid(incomplete_variant)
+    mixed_control = copy.deepcopy(report)
+    mixed_control["comparisons_vs_baseline"]["control_replay"]["ci95_diff_pct"] = [0, 0]
+    assert not validator.is_valid(mixed_control)
 
 
 def test_workspace_lease_minimal_parity_with_lease_v1():

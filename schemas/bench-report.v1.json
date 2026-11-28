@@ -49,7 +49,14 @@
         }
       },
       "additionalProperties": {
-        "$ref": "#/definitions/variant_comparison"
+        "oneOf": [
+          {
+            "$ref": "#/definitions/variant_comparison"
+          },
+          {
+            "$ref": "#/definitions/aa_comparison"
+          }
+        ]
       }
     }
   },
