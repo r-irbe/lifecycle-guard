@@ -1,0 +1,758 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/r-irbe/lifecycle-guard/schemas/bench-report.v2.json",
+  "title": "Benchmark Report v2",
+  "description": "Interleaved benchmark report with explicit evidence origin and artifact digests. Report claims and digest references require independent verification for promotion.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "run_id",
+    "provenance",
+    "preflight",
+    "execution_policy",
+    "arms",
+    "comparisons_vs_baseline",
+    "evidence"
+  ],
+  "properties": {
+    "schema": {
+      "type": "string",
+      "const": "bench-report-v2",
+      "description": "Canonical schema version identifier."
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Unique benchmark run identifier."
+    },
+    "provenance": {
+      "$ref": "#/definitions/provenance"
+    },
+    "preflight": {
+      "$ref": "#/definitions/preflight"
+    },
+    "execution_policy": {
+      "$ref": "#/definitions/execution_policy"
+    },
+    "arms": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "$ref": "#/definitions/arm_record"
+      }
+    },
+    "comparisons_vs_baseline": {
+      "type": "object",
+      "properties": {
+        "baseline_aa": {
+          "$ref": "#/definitions/aa_comparison"
+        }
+      },
+      "additionalProperties": {
+        "oneOf": [
+          {
+            "$ref": "#/definitions/variant_comparison"
+          },
+          {
+            "$ref": "#/definitions/aa_comparison"
+          }
+        ]
+      }
+    },
+    "evidence": { "$ref": "#/definitions/benchmark_evidence" }
+  },
+  "definitions": {
+    "sha256_nullable": {
+      "type": ["string", "null"],
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "timestamp_utc",
+        "mode",
+        "git_sha",
+        "git_dirty",
+        "adapter",
+        "toolchain",
+        "hardware_fingerprint",
+        "kernel_release"
+      ],
+      "properties": {
+        "timestamp_utc": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["live", "advisory", "simulated", "failed"]
+        },
+        "git_sha": {
+          "type": "string",
+          "minLength": 1
+        },
+        "git_dirty": {
+          "type": "boolean"
+        },
+        "git_diff_sha256": {
+          "$ref": "#/definitions/sha256_nullable"
+        },
+        "adapter": {
+          "type": "string",
+          "minLength": 1
+        },
+        "toolchain": {
+          "type": "string",
+          "minLength": 1
+        },
+        "hardware_fingerprint": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kernel_release": {
+          "type": "string",
+          "minLength": 1
+        },
+        "timer_binary": {
+          "type": ["string", "null"]
+        },
+        "timer_sha256": {
+          "$ref": "#/definitions/sha256_nullable"
+        }
+      }
+    },
+    "preflight": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cpu_pinned_to",
+        "governor",
+        "freq_pinned_khz",
+        "turbo_disabled",
+        "thp_mode",
+        "smt_sibling_busy_pct",
+        "cpu_temp_start_c",
+        "gpu_temp_start_c",
+        "perf_event_paranoid",
+        "warnings"
+      ],
+      "properties": {
+        "cpu_pinned_to": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "governor": {
+          "type": ["string", "null"]
+        },
+        "freq_pinned_khz": {
+          "type": ["array", "null"],
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "turbo_disabled": {
+          "type": ["boolean", "null"]
+        },
+        "thp_mode": {
+          "type": ["string", "null"]
+        },
+        "smt_sibling_busy_pct": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "maximum": 100
+        },
+        "cpu_temp_start_c": {
+          "type": ["number", "null"]
+        },
+        "gpu_temp_start_c": {
+          "type": ["number", "null"]
+        },
+        "perf_event_paranoid": {
+          "type": ["integer", "null"]
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "execution_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reps",
+        "regime",
+        "schedule",
+        "paired_differential",
+        "aa_control_arm",
+        "cache_state",
+        "open_loop_interval_ns",
+        "per_slot_regression_limit_pct"
+      ],
+      "properties": {
+        "reps": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "regime": {
+          "type": "string",
+          "enum": ["deterministic_pmu_r3", "stochastic_wall_r5"]
+        },
+        "schedule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "paired_differential": {
+          "type": "boolean"
+        },
+        "aa_control_arm": {
+          "type": ["string", "null"],
+          "minLength": 1
+        },
+        "cache_state": {
+          "type": "string",
+          "enum": ["warm", "cold", "unmanaged"]
+        },
+        "open_loop_interval_ns": {
+          "type": ["number", "null"],
+          "exclusiveMinimum": 0
+        },
+        "per_slot_regression_limit_pct": {
+          "type": "number",
+          "maximum": 0
+        }
+      }
+    },
+    "build_info": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_sha256",
+        "binary_sha256",
+        "flags"
+      ],
+      "properties": {
+        "source_sha256": {
+          "type": "string",
+          "minLength": 1
+        },
+        "binary_sha256": {
+          "type": "string",
+          "minLength": 1
+        },
+        "flags": {
+          "type": "string"
+        },
+        "compiler_version": {
+          "type": ["string", "null"]
+        },
+        "artifact_hashes": {
+          "type": ["object", "null"],
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "control_kind": {
+          "type": ["string", "null"],
+          "enum": ["identical-artifact", "cloned-symbol", null]
+        }
+      }
+    },
+    "parity_info": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "passed",
+        "oracle",
+        "alloc_bytes"
+      ],
+      "properties": {
+        "passed": {
+          "type": "boolean"
+        },
+        "oracle": {
+          "type": "string",
+          "minLength": 1
+        },
+        "alloc_bytes": {
+          "type": ["integer", "null"],
+          "minimum": 0
+        }
+      }
+    },
+    "slot_samples": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "primary_metric",
+        "higher_is_better",
+        "raw_values",
+        "twin_values",
+        "net_values"
+      ],
+      "properties": {
+        "primary_metric": {
+          "type": "string",
+          "minLength": 1
+        },
+        "higher_is_better": {
+          "type": "boolean"
+        },
+        "raw_values": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "number"
+          }
+        },
+        "twin_values": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "net_values": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "number"
+          }
+        },
+        "boundary_label": {
+          "type": ["string", "null"],
+          "enum": ["boundary", "twinlit-subtracted", "isolated-reduction", "unpaired", null]
+        },
+        "intended_start_latencies": {
+          "type": ["array", "null"],
+          "items": {
+            "type": "number"
+          }
+        },
+        "real_sha256": {
+          "$ref": "#/definitions/sha256_nullable"
+        },
+        "twin_sha256": {
+          "$ref": "#/definitions/sha256_nullable"
+        }
+      }
+    },
+    "ci_pair": {
+      "type": ["array", "null"],
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "number"
+      }
+    },
+    "slot_stats": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "min",
+        "median",
+        "iqr",
+        "trimmed_mean_20",
+        "p50",
+        "p99",
+        "hdr_p99",
+        "min_real",
+        "min_twin",
+        "paired_min_net",
+        "ci95_median"
+      ],
+      "properties": {
+        "min": { "type": "number" },
+        "median": { "type": "number" },
+        "iqr": { "type": "number" },
+        "trimmed_mean_20": { "type": "number" },
+        "p50": { "type": "number" },
+        "p99": { "type": "number" },
+        "hdr_p50": { "type": ["number", "null"] },
+        "hdr_p90": { "type": ["number", "null"] },
+        "hdr_p99": { "type": ["number", "null"] },
+        "hdr_p999": { "type": ["number", "null"] },
+        "min_real": { "type": ["number", "null"] },
+        "min_twin": { "type": ["number", "null"] },
+        "paired_min_net": { "type": ["number", "null"] },
+        "ci95_median": {
+          "$ref": "#/definitions/ci_pair"
+        }
+      }
+    },
+    "slot_pmu": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "perf_available",
+        "multiplexed",
+        "instructions_min",
+        "cycles_min",
+        "ipc",
+        "branch_misses_min",
+        "llc_misses_min",
+        "dtlb_misses_min",
+        "page_faults_min"
+      ],
+      "properties": {
+        "perf_available": { "type": "boolean" },
+        "multiplexed": { "type": "boolean" },
+        "instructions_min": { "type": ["integer", "null"], "minimum": 0 },
+        "cycles_min": { "type": ["integer", "null"], "minimum": 0 },
+        "ipc": { "type": ["number", "null"], "minimum": 0 },
+        "branch_misses_min": { "type": ["integer", "null"], "minimum": 0 },
+        "llc_misses_min": { "type": ["integer", "null"], "minimum": 0 },
+        "dtlb_misses_min": { "type": ["integer", "null"], "minimum": 0 },
+        "page_faults_min": { "type": ["integer", "null"], "minimum": 0 },
+        "time_enabled_ns": { "type": ["integer", "null"], "minimum": 0 },
+        "time_running_ns": { "type": ["integer", "null"], "minimum": 0 }
+      }
+    },
+    "slot_disturbance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "minor_faults_max",
+        "major_faults_max",
+        "involuntary_ctx_max",
+        "migrated_any",
+        "vm_hwm_kb",
+        "numa_local_hit_pct"
+      ],
+      "properties": {
+        "minor_faults_max": { "type": ["integer", "null"], "minimum": 0 },
+        "major_faults_max": { "type": ["integer", "null"], "minimum": 0 },
+        "involuntary_ctx_max": { "type": ["integer", "null"], "minimum": 0 },
+        "migrated_any": { "type": ["boolean", "null"] },
+        "vm_hwm_kb": { "type": ["integer", "null"], "minimum": 0 },
+        "numa_local_hit_pct": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "maximum": 100
+        },
+        "cpu_temp_c": { "type": ["number", "null"] },
+        "gpu_temp_c": { "type": ["number", "null"] },
+        "gpu_clock_mhz": { "type": ["number", "null"], "minimum": 0 },
+        "power_throttle": { "type": ["boolean", "null"] }
+      }
+    },
+    "slot_record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "slot_id",
+        "params",
+        "samples",
+        "stats",
+        "pmu",
+        "disturbance"
+      ],
+      "properties": {
+        "slot_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "params": {
+          "type": "object"
+        },
+        "samples": {
+          "$ref": "#/definitions/slot_samples"
+        },
+        "stats": {
+          "$ref": "#/definitions/slot_stats"
+        },
+        "pmu": {
+          "$ref": "#/definitions/slot_pmu"
+        },
+        "disturbance": {
+          "$ref": "#/definitions/slot_disturbance"
+        }
+      }
+    },
+    "arm_record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "build",
+        "parity",
+        "slots"
+      ],
+      "properties": {
+        "build": {
+          "$ref": "#/definitions/build_info"
+        },
+        "parity": {
+          "$ref": "#/definitions/parity_info"
+        },
+        "slots": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/definitions/slot_record"
+          }
+        }
+      }
+    },
+    "aa_per_slot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "slot_id",
+        "aa_rel_delta_pct",
+        "aa_iqr_ratio_pct",
+        "aa_noise_floor_pct"
+      ],
+      "properties": {
+        "slot_id": { "type": "string", "minLength": 1 },
+        "aa_rel_delta_pct": { "type": "number", "minimum": 0 },
+        "aa_iqr_ratio_pct": { "type": "number", "minimum": 0 },
+        "aa_noise_floor_pct": { "type": "number", "minimum": 0 }
+      }
+    },
+    "aa_comparison": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "higher_is_better",
+        "aa_noise_floor_pct",
+        "verdict",
+        "per_slot"
+      ],
+      "properties": {
+        "higher_is_better": { "type": "boolean" },
+        "aa_noise_floor_pct": { "type": "number", "minimum": 0 },
+        "verdict": {
+          "type": "string",
+          "enum": ["PASS_AA_ANCHOR", "FAIL_AA_DRIFT", "INVALID_BASELINE"]
+        },
+        "per_slot": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/definitions/aa_per_slot"
+          }
+        }
+      }
+    },
+    "variant_verdict": {
+      "type": "string",
+      "enum": [
+        "PASS_SIGNIFICANT_IMPROVEMENT",
+        "PASS_DETERMINISTIC_DOMINANCE",
+        "INCONCLUSIVE_WITHIN_AA_FLOOR",
+        "FAIL_SLOT_REGRESSION",
+        "FAIL_REGRESSION",
+        "FAIL_PARITY",
+        "FAIL_MULTIPLEXED_PMU",
+        "INVALID_BASELINE"
+      ]
+    },
+    "variant_per_slot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "slot_id",
+        "pct_delta",
+        "ci95_diff_pct",
+        "mann_whitney_p",
+        "cliffs_delta",
+        "prob_superiority_a12",
+        "exceeds_aa_floor",
+        "verdict"
+      ],
+      "properties": {
+        "slot_id": { "type": "string", "minLength": 1 },
+        "pct_delta": { "type": "number" },
+        "ci95_diff_pct": { "$ref": "#/definitions/ci_pair" },
+        "mann_whitney_p": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "mann_whitney_method": {
+          "type": ["string", "null"],
+          "enum": [
+            "exact_two_sided",
+            "exact_permutation",
+            "normal_tie_corrected",
+            "exempt_regime_a",
+            null
+          ]
+        },
+        "cliffs_delta": { "type": "number", "minimum": -1, "maximum": 1 },
+        "prob_superiority_a12": { "type": "number", "minimum": 0, "maximum": 1 },
+        "exceeds_aa_floor": { "type": "boolean" },
+        "verdict": { "$ref": "#/definitions/variant_verdict" }
+      }
+    },
+    "variant_comparison": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "higher_is_better",
+        "aggregate_pct_delta",
+        "ci95_diff_pct",
+        "worst_slot_regression_pct",
+        "mann_whitney_p",
+        "mann_whitney_method",
+        "cliffs_delta",
+        "prob_superiority_a12",
+        "exceeds_aa_floor",
+        "verdict",
+        "per_slot"
+      ],
+      "properties": {
+        "higher_is_better": { "type": "boolean" },
+        "aggregate_pct_delta": { "type": "number" },
+        "ci95_diff_pct": { "$ref": "#/definitions/ci_pair" },
+        "worst_slot_regression_pct": { "type": "number" },
+        "mann_whitney_p": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "mann_whitney_method": {
+          "type": ["string", "null"],
+          "enum": [
+            "exact_two_sided",
+            "exact_permutation",
+            "normal_tie_corrected",
+            "exempt_regime_a",
+            null
+          ]
+        },
+        "cliffs_delta": { "type": "number", "minimum": -1, "maximum": 1 },
+        "prob_superiority_a12": { "type": "number", "minimum": 0, "maximum": 1 },
+        "exceeds_aa_floor": { "type": "boolean" },
+        "verdict": { "$ref": "#/definitions/variant_verdict" },
+        "per_slot": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/definitions/variant_per_slot"
+          }
+        }
+      }
+    },
+    "evidence_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "not": {
+        "type": "string",
+        "pattern": "[\\r\\n]"
+      }
+    },
+    "benchmark_evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "origin"
+      ],
+      "properties": {
+        "origin": {
+          "type": "string",
+          "enum": [
+            "benchlab-runner",
+            "import"
+          ]
+        },
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "format",
+            "sha256"
+          ],
+          "properties": {
+            "format": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sha256": {
+              "$ref": "#/definitions/evidence_sha256"
+            }
+          }
+        },
+        "sair_capture": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "plan_sha256",
+            "report_sha256"
+          ],
+          "properties": {
+            "plan_sha256": {
+              "$ref": "#/definitions/evidence_sha256"
+            },
+            "report_sha256": {
+              "$ref": "#/definitions/evidence_sha256"
+            }
+          }
+        }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "origin": {
+              "const": "benchlab-runner"
+            }
+          },
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "source"
+                ]
+              },
+              {
+                "required": [
+                  "sair_capture"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "origin": {
+              "const": "import"
+            }
+          },
+          "required": [
+            "source"
+          ],
+          "not": {
+            "required": [
+              "sair_capture"
+            ]
+          }
+        },
+        {
+          "properties": {
+            "origin": {
+              "const": "import"
+            },
+            "source": {
+              "properties": {
+                "format": {
+                  "const": "sair-interleaved-pmu-v1"
+                }
+              }
+            }
+          },
+          "required": [
+            "source",
+            "sair_capture"
+          ]
+        }
+      ]
+    }
+  }
+}

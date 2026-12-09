@@ -1,0 +1,130 @@
+{
+  "schema": "bench-report-v2",
+  "run_id": "example-sair-import-v2",
+  "provenance": {
+    "timestamp_utc": "2026-12-08T12:00:00Z",
+    "mode": "advisory",
+    "git_sha": "imported",
+    "git_dirty": false,
+    "adapter": "lean",
+    "toolchain": "Lean (version 4.33.1)",
+    "hardware_fingerprint": "unknown|imported",
+    "kernel_release": "unknown"
+  },
+  "preflight": {
+    "cpu_pinned_to": [],
+    "governor": null,
+    "freq_pinned_khz": null,
+    "turbo_disabled": null,
+    "thp_mode": null,
+    "smt_sibling_busy_pct": null,
+    "cpu_temp_start_c": null,
+    "gpu_temp_start_c": null,
+    "perf_event_paranoid": null,
+    "warnings": [
+      "imported-external-artifact"
+    ]
+  },
+  "execution_policy": {
+    "reps": 3,
+    "regime": "deterministic_pmu_r3",
+    "schedule": "latin_rotated",
+    "paired_differential": true,
+    "aa_control_arm": null,
+    "cache_state": "warm",
+    "open_loop_interval_ns": null,
+    "per_slot_regression_limit_pct": -1.0
+  },
+  "arms": {
+    "baseline": {
+      "build": {
+        "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "binary_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "flags": ""
+      },
+      "parity": {
+        "passed": true,
+        "oracle": "sair-pmu-import",
+        "alloc_bytes": 0
+      },
+      "slots": [
+        {
+          "slot_id": "F1_s0",
+          "params": {
+            "slot": 0,
+            "group": "F1",
+            "n": 10
+          },
+          "samples": {
+            "primary_metric": "instructions",
+            "higher_is_better": false,
+            "raw_values": [
+              1200.0,
+              1205.0,
+              1202.0
+            ],
+            "twin_values": [
+              200.0,
+              205.0,
+              202.0
+            ],
+            "net_values": [
+              1000.0,
+              1000.0,
+              1000.0
+            ],
+            "boundary_label": "twinlit-subtracted",
+            "real_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+            "twin_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+          },
+          "stats": {
+            "min": 1000.0,
+            "median": 1000.0,
+            "iqr": 0.0,
+            "trimmed_mean_20": 1000.0,
+            "p50": 1000.0,
+            "p99": 1000.0,
+            "hdr_p99": null,
+            "min_real": 1200.0,
+            "min_twin": 200.0,
+            "paired_min_net": 1000.0,
+            "ci95_median": null
+          },
+          "pmu": {
+            "perf_available": true,
+            "multiplexed": false,
+            "instructions_min": 1000,
+            "cycles_min": null,
+            "ipc": null,
+            "branch_misses_min": null,
+            "llc_misses_min": null,
+            "dtlb_misses_min": null,
+            "page_faults_min": null,
+            "time_enabled_ns": 1,
+            "time_running_ns": 1
+          },
+          "disturbance": {
+            "minor_faults_max": null,
+            "major_faults_max": null,
+            "involuntary_ctx_max": null,
+            "migrated_any": null,
+            "vm_hwm_kb": null,
+            "numa_local_hit_pct": null
+          }
+        }
+      ]
+    }
+  },
+  "comparisons_vs_baseline": {},
+  "evidence": {
+    "origin": "import",
+    "source": {
+      "format": "sair-interleaved-pmu-v1",
+      "sha256": "b739441b5d9b291a844530e8b6c8404b12d1523d51c5cceeed41149dd4a5fd04"
+    },
+    "sair_capture": {
+      "plan_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "report_sha256": "b739441b5d9b291a844530e8b6c8404b12d1523d51c5cceeed41149dd4a5fd04"
+    }
+  }
+}

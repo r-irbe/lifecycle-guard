@@ -129,7 +129,12 @@ def validate_semantic(schema_name: str, doc: dict, *, require_live: bool = True)
                         errors.append(
                             f"allow caveat path_prefix contains '..' traversal: {entry['path_prefix']}"
                         )
-    elif schema_name == "bench-report.v1":
+    elif schema_name in ("bench-report.v1", "bench-report.v2"):
+        if schema_name == "bench-report.v2":
+            evidence = doc["evidence"]
+            capture = evidence.get("sair_capture")
+            if capture is not None and evidence["source"]["sha256"] != capture["report_sha256"]:
+                errors.append("evidence.sair_capture.report_sha256 must equal evidence.source.sha256")
         mode = doc["provenance"]["mode"]
         if require_live and mode != "live":
             errors.append(f"provenance.mode must be 'live' when require_live=True (got {mode!r})")
@@ -354,7 +359,7 @@ SCHEMA_PATHS = sorted(SCHEMAS_DIR.glob("*.json"))
 
 
 def test_all_schemas_valid_draft7():
-    assert len(SCHEMA_PATHS) == 12
+    assert len(SCHEMA_PATHS) == 13
     for schema_path in SCHEMA_PATHS:
         schema = load_json(schema_path)
         assert schema["$schema"] == "http://json-schema.org/draft-07/schema#"
@@ -383,7 +388,7 @@ def test_schema_vectors(schema_path: Path):
         schema_errors = list(validator.iter_errors(doc))
         assert schema_errors == [], f"{vf}: {schema_errors}"
         req_live = not (
-            schema_name == "bench-report.v1"
+            schema_name in ("bench-report.v1", "bench-report.v2")
             and isinstance(doc.get("provenance"), dict)
             and doc["provenance"].get("mode") in ("advisory", "failed")
         )
@@ -405,6 +410,40 @@ def test_schema_vectors(schema_path: Path):
             assert schema_errors == [], f"{sf} expected to pass schema validation: {schema_errors}"
             sem_errors = validate_semantic(schema_name, doc)
             assert len(sem_errors) > 0, f"{sf} unexpectedly passed semantic validation"
+
+
+def test_bench_report_v2_preserves_v1_fields_and_rejects_invalid_evidence():
+    v1 = load_json(SCHEMAS_DIR / "bench-report.v1.json")
+    v2 = load_json(SCHEMAS_DIR / "bench-report.v2.json")
+    assert {k: v for k, v in v2["properties"].items() if k != "evidence" and k != "schema"} == {
+        k: v for k, v in v1["properties"].items() if k != "schema"
+    }
+    assert {k: v for k, v in v2["definitions"].items() if k not in {"benchmark_evidence", "evidence_sha256"}} == v1["definitions"]
+    assert v2["required"] == [*v1["required"], "evidence"]
+    validate = EcmaDraft7Validator(v2, format_checker=FORMAT_CHECKER)
+    imported = load_json(VECTORS_DIR / "bench-report.v2" / "valid" / "sair-import.json")
+    runner = load_json(VECTORS_DIR / "bench-report.v2" / "valid" / "benchlab-runner.json")
+    without_evidence = {k: v for k, v in imported.items() if k != "evidence"}
+    evidence = imported["evidence"]
+    bare_import = {"origin": "import", "source": evidence["source"]}
+    assert validate.is_valid({**imported, "evidence": bare_import})
+    for invalid in (
+        without_evidence,
+        {**imported, "schema": "bench-report-v1"},
+        {**imported, "evidence": {"origin": "import"}},
+        {**imported, "evidence": {**evidence, "promotion_eligible": True}},
+        {**imported, "evidence": {**evidence, "source": {**evidence["source"], "format": "other"}}},
+        {**imported, "evidence": {**bare_import, "source": {**evidence["source"], "sha256": "a" * 64 + "\n"}}},
+        {**runner, "evidence": {**runner["evidence"], "source": evidence["source"]}},
+        {**runner, "evidence": {**runner["evidence"], "sair_capture": evidence["sair_capture"]}},
+    ):
+        assert not validate.is_valid(invalid)
+    tampered = copy.deepcopy(imported)
+    tampered["evidence"]["sair_capture"]["report_sha256"] = "c" * 64
+    assert validate.is_valid(tampered)
+    assert validate_semantic("bench-report.v2", tampered, require_live=False) == [
+        "evidence.sair_capture.report_sha256 must equal evidence.source.sha256"
+    ]
 
 
 def test_bench_report_binds_aa_contrast_to_configured_control_arm():
