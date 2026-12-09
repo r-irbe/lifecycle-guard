@@ -357,7 +357,11 @@ function validateSemantic(schemaName, doc, { requireLive = true } = {}) {
         }
       }
     }
-  } else if (schemaName === "bench-report.v1") {
+  } else if (schemaName === "bench-report.v1" || schemaName === "bench-report.v2") {
+    if (schemaName === "bench-report.v2" && doc.evidence.sair_capture &&
+        doc.evidence.source.sha256 !== doc.evidence.sair_capture.report_sha256) {
+      errors.push("evidence.sair_capture.report_sha256 must equal evidence.source.sha256");
+    }
     const mode = doc.provenance.mode;
     if (requireLive && mode !== "live") {
       errors.push(`provenance.mode must be 'live' when requireLive=true (got '${mode}')`);
@@ -585,8 +589,8 @@ function listJsonFiles(dir) {
 describe("Draft-07 JSON Schemas & Golden Vectors", () => {
   const schemaFiles = fs.readdirSync(schemasDir).filter((f) => f.endsWith(".json")).sort();
 
-  it("loads all 12 schemas as valid Draft-07 schemas without unknown keywords or $defs", () => {
-    assert.equal(schemaFiles.length, 12);
+  it("loads all 13 schemas as valid Draft-07 schemas without unknown keywords or $defs", () => {
+    assert.equal(schemaFiles.length, 13);
     for (const file of schemaFiles) {
       const schema = loadJson(path.join(schemasDir, file));
       assert.equal(schema.$schema, "http://json-schema.org/draft-07/schema#", `${file} $schema`);
@@ -619,7 +623,7 @@ describe("Draft-07 JSON Schemas & Golden Vectors", () => {
         const schemaErrors = validateSchema(schema, doc);
         assert.deepEqual(schemaErrors, [], `${path.relative(rootDir, vf)} schema errors`);
         const requireLive = !(
-          schemaName === "bench-report.v1" &&
+          (schemaName === "bench-report.v1" || schemaName === "bench-report.v2") &&
           (doc.provenance?.mode === "advisory" || doc.provenance?.mode === "failed")
         );
         const semanticErrors = validateSemantic(schemaName, doc, { requireLive });
@@ -653,6 +657,39 @@ describe("Draft-07 JSON Schemas & Golden Vectors", () => {
       }
     });
   }
+
+  it("keeps v2 compatible with v1 report fields and rejects invalid evidence", () => {
+    const v1 = loadJson(path.join(schemasDir, "bench-report.v1.json"));
+    const v2 = loadJson(path.join(schemasDir, "bench-report.v2.json"));
+    const { evidence, schema, ...sharedProperties } = v2.properties;
+    const { benchmark_evidence, evidence_sha256, ...sharedDefinitions } = v2.definitions;
+    const { schema: oldTag, ...oldProperties } = v1.properties;
+    assert.deepEqual(sharedProperties, oldProperties);
+    assert.deepEqual(sharedDefinitions, v1.definitions);
+    assert.deepEqual(v2.required, [...v1.required, "evidence"]);
+    const imported = loadJson(path.join(vectorsDir, "bench-report.v2", "valid", "sair-import.json"));
+    const runner = loadJson(path.join(vectorsDir, "bench-report.v2", "valid", "benchlab-runner.json"));
+    const { evidence: unused, ...withoutEvidence } = imported;
+    const { sair_capture: ignored, ...bareImport } = imported.evidence;
+    assert.deepEqual(validateSchema(v2, { ...imported, evidence: bareImport }), []);
+    for (const invalid of [
+      withoutEvidence,
+      { ...imported, schema: "bench-report-v1" },
+      { ...imported, evidence: { origin: "import" } },
+      { ...imported, evidence: { ...imported.evidence, promotion_eligible: true } },
+      { ...imported, evidence: { ...imported.evidence, source: { ...imported.evidence.source, format: "other" } } },
+      { ...imported, evidence: { ...bareImport, source: { ...bareImport.source, sha256: "a".repeat(64) + "\n" } } },
+      { ...runner, evidence: { ...runner.evidence, source: imported.evidence.source } },
+      { ...runner, evidence: { ...runner.evidence, sair_capture: imported.evidence.sair_capture } },
+    ]) {
+      assert.ok(validateSchema(v2, invalid).length > 0);
+    }
+    const tampered = structuredClone(imported);
+    tampered.evidence.sair_capture.report_sha256 = "c".repeat(64);
+    assert.deepEqual(validateSchema(v2, tampered), []);
+    assert.match(validateSemantic("bench-report.v2", tampered, { requireLive: false }).join("\n"),
+      /evidence\.sair_capture\.report_sha256 must equal evidence\.source\.sha256/);
+  });
 
   it("confirms workspace-lease minimal parity vector also validates against lease.v1.json", () => {
     const leaseSchema = loadJson(path.join(schemasDir, "lease.v1.json"));
