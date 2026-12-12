@@ -1,6 +1,6 @@
 # `lifecycle-guard`
 
-**Prevent AI coding agents from force-pushing, leaking credentials, or tampering with tests—across your IDE, Git hooks, and CI pipelines.**
+**Prevent AI coding agents from force-pushing, leaking credentials, or tampering with tests across your IDE, Git hooks, and CI pipelines.**
 
 `lifecycle-guard` is a fail-closed policy engine and audit trail for autonomous coding agents. Because an AI agent runs shell commands, edits files, and pushes commits using **your** credentials, `lifecycle-guard` sits in front of every action and evaluates it before it happens.
 
@@ -35,7 +35,7 @@ cd lifecycle-guard
 npm test
 ```
 
-Place your repository policy at `.lifecycle-guard/policy.json` (which merges cleanly onto the shipped defaults). Every non-`allow` decision is recorded in `.lifecycle-guard/audit.jsonl` with a tamper-evident SHA-256 hash chain—storing rule IDs and verdicts without ever logging raw secret values.
+Place your repository policy at `.lifecycle-guard/policy.json` (which merges cleanly onto the shipped defaults). Every non-`allow` decision is recorded in `.lifecycle-guard/audit.jsonl` with a tamper-evident SHA-256 hash chain that stores rule IDs and verdicts without ever logging raw secret values.
 
 ---
 
