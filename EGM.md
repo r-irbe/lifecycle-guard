@@ -2,6 +2,11 @@
 
 Root agent-executable contract for `r-irbe/lifecycle-guard`, a fail-closed SDLC policy, workspace stack detection, Unicode/hygiene audit, and verification gate CLI with pinned Draft-07 JSON Schemas and golden vectors.
 
+## Subtree Index
+
+- [bin/EGM.md](./bin/EGM.md) -- `lifecycle-guard` CLI (`setup`, `policy check`, `verify`, stack detection, Unicode scan).
+- [scripts/EGM.md](./scripts/EGM.md) -- Sparse submodule manifest verifier, cone checkout, sync, and bump utilities.
+
 ## Interface
 
 ### CLI Binary ([package.json](package.json), [bin/lifecycle-guard.mjs](bin/lifecycle-guard.mjs))
