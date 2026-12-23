@@ -1,0 +1,133 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/r-irbe/lifecycle-guard/schemas/host-resource-lease.v1.json",
+  "title": "Host resource lease (v1)",
+  "description": "Cross-process host admission lease for heavy workloads (builds, theorem provers, superoptimizers, LLM workers, API slots) across pi-fleet, pi-harness-bridge, lean4-lsp-mcp, loomdb, and weftd.",
+  "type": "object",
+  "required": [
+    "schema",
+    "id",
+    "workClass",
+    "holder",
+    "acquiredAtMs",
+    "durationMs",
+    "cost"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "type": "string",
+      "const": "host-resource-lease/1",
+      "description": "Wire-format discriminator."
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Opaque lease identifier, unique per acquisition."
+    },
+    "workClass": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-z][a-z0-9_-]*$",
+      "description": "Workload class (e.g. lake_build, cpp_build, rust_build, superopt, llm_worker, playground_api, generic)."
+    },
+    "holder": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Caller identity holding the resource reservation."
+    },
+    "pid": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "OS process id of the holder."
+    },
+    "startTime": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Process start time token (e.g. /proc/<pid>/stat field 22) guarding PID reuse."
+    },
+    "host": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Hostname where the resources are reserved."
+    },
+    "workspace": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Optional workspace path associated with the workload."
+    },
+    "command": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Optional summary command or target name."
+    },
+    "acquiredAtMs": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Epoch milliseconds at admission."
+    },
+    "durationMs": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Lease TTL in milliseconds. Expired once now - acquiredAtMs >= durationMs."
+    },
+    "expiresAtMs": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Optional precomputed expiration epoch milliseconds (acquiredAtMs + durationMs)."
+    },
+    "cost": {
+      "type": "object",
+      "required": [
+        "cpuSlots",
+        "ramGb",
+        "ioWeight"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "cpuSlots": {
+          "type": "number",
+          "minimum": 0
+        },
+        "ramGb": {
+          "type": "number",
+          "minimum": 0
+        },
+        "ioWeight": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "memAvailableGb": {
+          "type": "number",
+          "minimum": 0
+        },
+        "memFloorGb": {
+          "type": "number",
+          "minimum": 0
+        },
+        "memResumeGb": {
+          "type": "number",
+          "minimum": 0
+        },
+        "waitedMs": {
+          "type": "number",
+          "minimum": 0
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "admitted",
+            "waited",
+            "reclaimed"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "schema": "host-resource-lease/1",
+  "id": "hrl-cpp-0001",
+  "workClass": "cpp_build",
+  "holder": "build-guard",
+  "acquiredAtMs": 1798060000000,
+  "durationMs": 300000,
+  "cost": {
+    "cpuSlots": 16,
+    "ramGb": 32,
+    "ioWeight": 2
+  }
+}

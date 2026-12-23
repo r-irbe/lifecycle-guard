@@ -105,6 +105,17 @@ def validate_semantic(schema_name: str, doc: dict, *, require_live: bool = True)
     if schema_name == "workspace-lease.v1":
         if "expiresAtMs" in doc and doc["expiresAtMs"] != doc["acquiredAtMs"] + doc["durationMs"]:
             errors.append("expiresAtMs must equal acquiredAtMs + durationMs")
+    elif schema_name == "host-resource-lease.v1":
+        if "expiresAtMs" in doc and doc["expiresAtMs"] != doc["acquiredAtMs"] + doc["durationMs"]:
+            errors.append("expiresAtMs must equal acquiredAtMs + durationMs")
+        gate = doc.get("gate")
+        if (
+            isinstance(gate, dict)
+            and "memFloorGb" in gate
+            and "memResumeGb" in gate
+            and gate["memResumeGb"] < gate["memFloorGb"]
+        ):
+            errors.append("gate.memResumeGb must be >= gate.memFloorGb")
     elif schema_name == "macaroon-capability.v1":
         for caveat in doc["caveats"]:
             if caveat["type"] == "allow":
@@ -359,7 +370,7 @@ SCHEMA_PATHS = sorted(SCHEMAS_DIR.glob("*.json"))
 
 
 def test_all_schemas_valid_draft7():
-    assert len(SCHEMA_PATHS) == 13
+    assert len(SCHEMA_PATHS) == 14
     for schema_path in SCHEMA_PATHS:
         schema = load_json(schema_path)
         assert schema["$schema"] == "http://json-schema.org/draft-07/schema#"

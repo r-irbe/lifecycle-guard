@@ -326,6 +326,21 @@ function validateSemantic(schemaName, doc, { requireLive = true } = {}) {
     ) {
       errors.push("expiresAtMs must equal acquiredAtMs + durationMs");
     }
+  } else if (schemaName === "host-resource-lease.v1") {
+    if (
+      doc.expiresAtMs !== undefined &&
+      doc.expiresAtMs !== doc.acquiredAtMs + doc.durationMs
+    ) {
+      errors.push("expiresAtMs must equal acquiredAtMs + durationMs");
+    }
+    if (
+      doc.gate &&
+      doc.gate.memFloorGb !== undefined &&
+      doc.gate.memResumeGb !== undefined &&
+      doc.gate.memResumeGb < doc.gate.memFloorGb
+    ) {
+      errors.push("gate.memResumeGb must be >= gate.memFloorGb");
+    }
   } else if (schemaName === "macaroon-capability.v1") {
     const traversalRe = /(^|[\\/])\.\.([\\/]|$)|[\x00-\x1f\x7f]/;
     for (const caveat of doc.caveats) {
@@ -589,8 +604,8 @@ function listJsonFiles(dir) {
 describe("Draft-07 JSON Schemas & Golden Vectors", () => {
   const schemaFiles = fs.readdirSync(schemasDir).filter((f) => f.endsWith(".json")).sort();
 
-  it("loads all 13 schemas as valid Draft-07 schemas without unknown keywords or $defs", () => {
-    assert.equal(schemaFiles.length, 13);
+  it("loads all 14 schemas as valid Draft-07 schemas without unknown keywords or $defs", () => {
+    assert.equal(schemaFiles.length, 14);
     for (const file of schemaFiles) {
       const schema = loadJson(path.join(schemasDir, file));
       assert.equal(schema.$schema, "http://json-schema.org/draft-07/schema#", `${file} $schema`);
