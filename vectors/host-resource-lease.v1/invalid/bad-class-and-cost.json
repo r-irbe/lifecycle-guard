@@ -1,0 +1,13 @@
+{
+  "schema": "host-resource-lease/1",
+  "id": "hrl-bad-0001",
+  "workClass": "BAD CLASS!",
+  "holder": "agent",
+  "acquiredAtMs": 1798060000000,
+  "durationMs": 0,
+  "cost": {
+    "cpuSlots": 4,
+    "ramGb": -1,
+    "ioWeight": 1
+  }
+}

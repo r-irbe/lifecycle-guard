@@ -1,0 +1,18 @@
+{
+  "schema": "host-resource-lease/1",
+  "id": "hrl-sem-0001",
+  "workClass": "rust_build",
+  "holder": "agent",
+  "acquiredAtMs": 1798060000000,
+  "durationMs": 300000,
+  "expiresAtMs": 1798060100000,
+  "cost": {
+    "cpuSlots": 8,
+    "ramGb": 16,
+    "ioWeight": 2
+  },
+  "gate": {
+    "memFloorGb": 200,
+    "memResumeGb": 100
+  }
+}
