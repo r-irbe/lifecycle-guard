@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://github.com/r-irbe/lifecycle-guard/schemas/host-resource-lease.v1.json",
   "title": "Host resource lease (v1)",
-  "description": "Cross-process host admission lease for heavy workloads (builds, theorem provers, superoptimizers, LLM workers, API slots) across pi-fleet, pi-harness-bridge, lean4-lsp-mcp, loomdb, and weftd.",
+  "description": "Cross-process host admission lease for heavy workloads (builds, theorem provers, superoptimizers, LLM workers, API slots) across pi-fleet, lean4-lsp-mcp, loomdb, and weftd.",
   "type": "object",
   "required": [
     "schema",
@@ -125,7 +125,8 @@
             "admitted",
             "waited",
             "reclaimed"
-          ]
+          ],
+          "description": "admitted/waited emitted by gate leases; reclaimed reserved for audit consumers."
         }
       }
     }
