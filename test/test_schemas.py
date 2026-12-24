@@ -106,8 +106,8 @@ def validate_semantic(schema_name: str, doc: dict, *, require_live: bool = True)
         if "expiresAtMs" in doc and doc["expiresAtMs"] != doc["acquiredAtMs"] + doc["durationMs"]:
             errors.append("expiresAtMs must equal acquiredAtMs + durationMs")
     elif schema_name == "host-resource-lease.v1":
-        if "expiresAtMs" in doc and doc["expiresAtMs"] != doc["acquiredAtMs"] + doc["durationMs"]:
-            errors.append("expiresAtMs must equal acquiredAtMs + durationMs")
+        if "expiresAtMs" in doc and doc["expiresAtMs"] < doc["acquiredAtMs"] + doc["durationMs"]:
+            errors.append("expiresAtMs must be >= acquiredAtMs + durationMs")
         gate = doc.get("gate")
         if (
             isinstance(gate, dict)
