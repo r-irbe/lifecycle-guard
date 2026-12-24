@@ -329,9 +329,9 @@ function validateSemantic(schemaName, doc, { requireLive = true } = {}) {
   } else if (schemaName === "host-resource-lease.v1") {
     if (
       doc.expiresAtMs !== undefined &&
-      doc.expiresAtMs !== doc.acquiredAtMs + doc.durationMs
+      doc.expiresAtMs < doc.acquiredAtMs + doc.durationMs
     ) {
-      errors.push("expiresAtMs must equal acquiredAtMs + durationMs");
+      errors.push("expiresAtMs must be >= acquiredAtMs + durationMs");
     }
     if (
       doc.gate &&

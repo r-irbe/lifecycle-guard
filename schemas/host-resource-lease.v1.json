@@ -69,12 +69,12 @@
     "durationMs": {
       "type": "number",
       "exclusiveMinimum": 0,
-      "description": "Lease TTL in milliseconds. Expired once now - acquiredAtMs >= durationMs."
+      "description": "Lease TTL in milliseconds. Used as fallback expiry (acquiredAtMs + durationMs) when expiresAtMs is omitted."
     },
     "expiresAtMs": {
       "type": "number",
       "minimum": 0,
-      "description": "Optional precomputed expiration epoch milliseconds (acquiredAtMs + durationMs)."
+      "description": "Optional authoritative expiration epoch milliseconds (initialized to acquiredAtMs + durationMs; renewal may extend it beyond acquiredAtMs + durationMs)."
     },
     "cost": {
       "type": "object",
