@@ -22,8 +22,16 @@ jobs:
     runs-on: ["self-hosted", "Linux", "X64", "local-ci"]
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
+      - name: Set up Python 3.12 venv
+        run: |
+          if [ -x /usr/bin/python3.12 ]; then
+            PY=/usr/bin/python3.12
+          elif command -v python3.12 >/dev/null 2>&1; then
+            PY="$(command -v python3.12)"
+          else
+            PY="$(command -v python3)"
+          fi
+          "$PY" -m venv "$RUNNER_TEMP/venv"
+          echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
       - run: python -m pip install --upgrade pip jsonschema pytest
       - run: pytest -q test/test_schemas.py
